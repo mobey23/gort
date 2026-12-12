@@ -1,4 +1,4 @@
-package background
+package bg
 
 import (
 	"github.com/twenty-III/gort/internal/geom"

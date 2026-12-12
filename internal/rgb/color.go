@@ -16,7 +16,7 @@ func (c Color) Add(o Color) Color {
 	return RGB(c.R+o.R, c.G+o.G, c.B+o.B)
 }
 
-func (c Color) Dot(o Color) Color {
+func (c Color) Mul(o Color) Color {
 	return RGB(c.R*o.R, c.G*o.G, c.B*o.B)
 }
 
@@ -28,14 +28,23 @@ func (c Color) Lerp(to Color, t float64) Color {
 	return c.Scale(1 - t).Add(to.Scale(t))
 }
 
+func (c Color) Clamp01() Color {
+	return RGB(clamp01(c.R), clamp01(c.G), clamp01(c.B))
+}
+
 func (c Color) ToneMap() Color {
 	return RGB(reinhard(c.R), reinhard(c.G), reinhard(c.B))
 }
 
 func (c Color) Gamma() Color {
-	return RGB(math.Sqrt(c.R), math.Sqrt(c.G), math.Sqrt(c.B))
+	return RGB(math.Sqrt(max(0, c.R)), math.Sqrt(max(0, c.G)), math.Sqrt(max(0, c.B)))
+}
+
+func clamp01(v float64) float64 {
+	return max(0, min(1, v))
 }
 
 func reinhard(v float64) float64 {
+	v = max(0, v)
 	return v / (1 + v)
 }

@@ -1,4 +1,4 @@
-package material
+package mat
 
 import (
 	"github.com/twenty-III/gort/internal/geom"
@@ -12,21 +12,21 @@ const (
 )
 
 type Dielectric struct {
-	RefrectiveIdx float64
+	RefractiveIdx float64
 }
 
-func NewDielectric(refrectiveIdx float64) Dielectric {
-	return Dielectric{refrectiveIdx}
+func NewDielectric(refractiveIdx float64) Dielectric {
+	return Dielectric{refractiveIdx}
 }
 
 func (d Dielectric) Scatter(rayIn geom.Ray, hit world.Hit) (world.ScatterRecord, bool) {
-	eta := d.RefrectiveIdx
+	eta := d.RefractiveIdx
 	if hit.FrontFace {
-		eta = 1 / d.RefrectiveIdx
+		eta = 1 / d.RefractiveIdx
 	}
 
 	return world.ScatterRecord{
-		ScatteredRay: rayIn.Refrect(hit.Point, hit.Normal, eta),
+		ScatteredRay: rayIn.Refract(hit.Point, hit.Normal, eta),
 		Attenuation:  rgb.White,
 	}, true
 }

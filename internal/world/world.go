@@ -38,9 +38,9 @@ func (w *World) Intersect(r geom.Ray, rayInterval geom.Interval) (Surface, bool)
 
 	for _, obj := range w.objects {
 		if hit, ok := obj.Shape.Hit(r, rayInterval); ok {
+			isHitting = true
 			closestHit = hit
 			closestMat = obj.Material
-			isHitting = true
 			rayInterval.Mx = hit.T
 		}
 	}

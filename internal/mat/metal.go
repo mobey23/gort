@@ -1,4 +1,4 @@
-package material
+package mat
 
 import (
 	"github.com/twenty-III/gort/internal/geom"

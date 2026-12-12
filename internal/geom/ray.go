@@ -27,7 +27,7 @@ func (r Ray) Reflect(pt Point3, normal Vec3) Ray {
 	return Ry(pt, newDir)
 }
 
-func (r Ray) Refrect(pt Point3, normal Vec3, eta float64) Ray {
+func (r Ray) Refract(pt Point3, normal Vec3, eta float64) Ray {
 	unitDir := r.Dir.Unit()
 	cosThetaIn := min(-unitDir.Dot(normal), 1.0)
 

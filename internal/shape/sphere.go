@@ -26,12 +26,12 @@ func (s Sphere) Hit(r geom.Ray, rayInterval geom.Interval) (world.Hit, bool) {
 	h := r.Dir.Dot(oc)
 	c := oc.LenSq() - s.Radius*s.Radius
 
-	des := h*h - a*c
-	if des < 0 {
+	disc := h*h - a*c
+	if disc < 0 {
 		return world.Hit{}, false
 	}
 
-	sqrtD := math.Sqrt(des)
+	sqrtD := math.Sqrt(disc)
 	root1 := (h - sqrtD) / a
 	root2 := (h + sqrtD) / a
 

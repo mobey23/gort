@@ -10,8 +10,7 @@ type Camera struct {
 	lookFrom geom.Point3
 	lookAt   geom.Point3
 	vUp      geom.Vec3
-
-	vFov float64
+	vFov     float64
 }
 
 func New(lookFrom, lookAt geom.Point3, opts ...Option) *Camera {
@@ -33,10 +32,9 @@ func (c *Camera) Update(opts ...Option) {
 	}
 }
 
-func (c *Camera) View(width, height int) *View {
+func (c *Camera) View(width, height int) View {
 	focus := c.lookFrom.Sub(c.lookAt).Len()
 
-	// camera basis vectors
 	zn := c.lookFrom.Sub(c.lookAt).Unit()
 	xn := c.vUp.Cross(zn).Unit()
 	yn := zn.Cross(xn)
@@ -57,7 +55,7 @@ func (c *Camera) View(width, height int) *View {
 		pixelDx.Add(pixelDy).Scale(0.5),
 	)
 
-	return &View{
+	return View{
 		origin:  c.lookFrom,
 		pixel00: pixel00,
 		pixelDx: pixelDx,

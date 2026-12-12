@@ -12,8 +12,6 @@ type View struct {
 }
 
 func (v *View) Ray(ox, oy float64) geom.Ray {
-	loc := v.pixel00.Move(
-		v.pixelDx.Scale(ox).Add(v.pixelDy.Scale(oy)),
-	)
+	loc := v.pixel00.Move(v.pixelDx.Scale(ox).Add(v.pixelDy.Scale(oy)))
 	return geom.Ry(v.origin, loc.Sub(v.origin))
 }

@@ -45,10 +45,6 @@ func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
 	img := NewImage(r.width, r.height)
 	vp := c.View(r.width, r.height)
 
-	eval := func(ox, oy float64) rgb.Color {
-		return rayColor(vp.Ray(ox, oy), w, r.maxDepth)
-	}
-
 	var nextRow atomic.Int64
 	var wg sync.WaitGroup
 
@@ -61,7 +57,7 @@ func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
 				}
 
 				for x := range r.width {
-					img.Set(x, y, samplePixel(x, y, r.sampleGrid, eval))
+					img.Set(x, y, samplePixel(x, y, r.sampleGrid, &vp, w, r.maxDepth))
 				}
 			}
 		})
@@ -93,7 +89,7 @@ func rayColor(r geom.Ray, w *world.World, mDepth int) rgb.Color {
 	return rgb.Black
 }
 
-func samplePixel(x, y, grid int, eval func(ox, oy float64) rgb.Color) rgb.Color {
+func samplePixel(x, y, grid int, vp *camera.View, w *world.World, maxDepth int) rgb.Color {
 	inv := 1 / float64(grid)
 	sum := rgb.Black
 
@@ -101,7 +97,7 @@ func samplePixel(x, y, grid int, eval func(ox, oy float64) rgb.Color) rgb.Color 
 		for sx := range grid {
 			ox := float64(x) - 0.5 + (float64(sx)+rand.Float64())*inv
 			oy := float64(y) - 0.5 + (float64(sy)+rand.Float64())*inv
-			sum = sum.Add(eval(ox, oy))
+			sum = sum.Add(rayColor(vp.Ray(ox, oy), w, maxDepth))
 		}
 	}
 

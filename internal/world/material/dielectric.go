@@ -15,11 +15,11 @@ type Dielectric struct {
 	RefrectiveIdx float64
 }
 
-func NewDielectric(refrectiveIdx float64) *Dielectric {
-	return &Dielectric{refrectiveIdx}
+func NewDielectric(refrectiveIdx float64) Dielectric {
+	return Dielectric{refrectiveIdx}
 }
 
-func (d *Dielectric) Scatter(rayIn geom.Ray, hit world.Hit) (world.ScatterRecord, bool) {
+func (d Dielectric) Scatter(rayIn geom.Ray, hit world.Hit) (world.ScatterRecord, bool) {
 	eta := d.RefrectiveIdx
 	if hit.FrontFace {
 		eta = 1 / d.RefrectiveIdx

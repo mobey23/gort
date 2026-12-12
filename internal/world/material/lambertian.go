@@ -10,11 +10,11 @@ type Lambertian struct {
 	Attenuation rgb.Color
 }
 
-func NewLambertian(attenuation rgb.Color) *Lambertian {
-	return &Lambertian{attenuation}
+func NewLambertian(attenuation rgb.Color) Lambertian {
+	return Lambertian{attenuation}
 }
 
-func (l *Lambertian) Scatter(rayIn geom.Ray, hit world.Hit) (world.ScatterRecord, bool) {
+func (l Lambertian) Scatter(rayIn geom.Ray, hit world.Hit) (world.ScatterRecord, bool) {
 	randomUnitVec := geom.RandomUnitVec3()
 	newDir := hit.Normal.Add(randomUnitVec)
 	if newDir.IsNearZero() {

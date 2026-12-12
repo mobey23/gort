@@ -12,14 +12,14 @@ type Sphere struct {
 	Radius float64
 }
 
-func NewSphere(center geom.Point3, radius float64) *Sphere {
-	return &Sphere{
+func NewSphere(center geom.Point3, radius float64) Sphere {
+	return Sphere{
 		Center: center,
 		Radius: radius,
 	}
 }
 
-func (s *Sphere) Hit(r geom.Ray, rayInterval geom.Interval) (world.Hit, bool) {
+func (s Sphere) Hit(r geom.Ray, rayInterval geom.Interval) (world.Hit, bool) {
 	oc := s.Center.Sub(r.O)
 
 	a := r.Dir.LenSq()
@@ -46,7 +46,7 @@ func (s *Sphere) Hit(r geom.Ray, rayInterval geom.Interval) (world.Hit, bool) {
 	return world.Hit{}, false
 }
 
-func (s *Sphere) hitResults(t float64, r geom.Ray) world.Hit {
+func (s Sphere) hitResults(t float64, r geom.Ray) world.Hit {
 	pt := r.At(t)
 	normal := pt.Sub(s.Center).Scale(1 / s.Radius)
 	frontFace := r.Dir.Dot(normal) < 0

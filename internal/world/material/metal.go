@@ -11,11 +11,11 @@ type Metal struct {
 	Albedo rgb.Color
 }
 
-func NewMetal(fuzz float64, albedo rgb.Color) *Metal {
-	return &Metal{fuzz, albedo}
+func NewMetal(fuzz float64, albedo rgb.Color) Metal {
+	return Metal{fuzz, albedo}
 }
 
-func (m *Metal) Scatter(rayIn geom.Ray, hit world.Hit) (world.ScatterRecord, bool) {
+func (m Metal) Scatter(rayIn geom.Ray, hit world.Hit) (world.ScatterRecord, bool) {
 	reflected := rayIn.Reflect(hit.Point, hit.Normal)
 	scattered := geom.Ry(hit.Point, reflected.Dir.Unit().Add(geom.RandomUnitVec3().Scale(m.Fuzz)))
 

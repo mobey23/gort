@@ -5,7 +5,7 @@ type Object struct {
 	Material Material
 }
 
-func NewObject(s Shape, m Material) Object {
+func Obj(s Shape, m Material) Object {
 	return Object{
 		Shape:    s,
 		Material: m,

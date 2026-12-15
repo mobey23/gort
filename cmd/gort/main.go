@@ -21,15 +21,15 @@ const (
 )
 
 var sceneObjects = []world.Object{
-	world.NewObject(shape.NewSphere(geom.P3(0, 0, -1), 0.5), mat.NewDielectric(1.5)),
-	world.NewObject(shape.NewSphere(geom.P3(0, 0, -1), 0.4), mat.NewDielectric(1/1.5)),
-	world.NewObject(shape.NewSphere(geom.P3(0, 0, -1), 0.39), mat.NewMetal(0.1, rgb.Gold)),
+	world.Obj(shape.NewSphere(geom.P3(0, 0, -1), 0.5), mat.NewDielectric(1.5)),
+	world.Obj(shape.NewSphere(geom.P3(0, 0, -1), 0.4), mat.NewDielectric(1/1.5)),
+	world.Obj(shape.NewSphere(geom.P3(0, 0, -1), 0.39), mat.NewMetal(0.1, rgb.Gold)),
 
-	world.NewObject(shape.NewSphere(geom.P3(0.7, -0.3, -0.8), 0.2), mat.NewLambertian(rgb.Lime)),
-	world.NewObject(shape.NewSphere(geom.P3(-0.7, -0.3, -0.8), 0.2), mat.NewLambertian(rgb.Coral)),
+	world.Obj(shape.NewSphere(geom.P3(0.7, -0.3, -0.8), 0.2), mat.NewLambertian(rgb.Lime)),
+	world.Obj(shape.NewSphere(geom.P3(-0.7, -0.3, -0.8), 0.2), mat.NewLambertian(rgb.Coral)),
 
-	world.NewObject(shape.NewSphere(geom.P3(0, -100.5, -1), 100), mat.NewDielectric(1.2)),
-	world.NewObject(shape.NewSphere(geom.P3(0, -100.5, -1), 98), mat.NewMetal(0.2, rgb.Brown)),
+	world.Obj(shape.NewSphere(geom.P3(0, -100.5, -1), 100), mat.NewDielectric(1.2)),
+	world.Obj(shape.NewSphere(geom.P3(0, -100.5, -1), 98), mat.NewMetal(0.2, rgb.Brown)),
 }
 
 func main() {

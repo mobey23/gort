@@ -72,17 +72,17 @@ func rayColor(r geom.Ray, w *world.World, mDepth int) rgb.Color {
 	hitRange := geom.Iv(0.000001, math.Inf(1))
 
 	for range mDepth {
-		sf, ok := w.Intersect(r, hitRange)
+		hit, m, ok := w.Intersect(r, hitRange)
 		if !ok {
 			return w.Background(r).Mul(att)
 		}
 
-		sr, ok := sf.Scatter(r)
+		sr, ok := m.Scatter(r, hit)
 		if !ok {
 			return rgb.Black
 		}
 
-		r = sr.ScatteredRay
+		r = sr.Ray
 		att = att.Mul(sr.Attenuation)
 	}
 

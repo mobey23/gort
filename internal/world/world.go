@@ -2,10 +2,21 @@ package world
 
 import (
 	"github.com/twenty-III/gort/internal/geom"
+	"github.com/twenty-III/gort/internal/mat"
 	"github.com/twenty-III/gort/internal/rgb"
+	"github.com/twenty-III/gort/internal/shape"
 )
 
 type BackgroundFunc func(r geom.Ray) rgb.Color
+
+type Object struct {
+	Shape    shape.Shape
+	Material mat.Material
+}
+
+func Obj(s shape.Shape, m mat.Material) Object {
+	return Object{s, m}
+}
 
 type World struct {
 	objects    []Object
@@ -31,28 +42,25 @@ func (w *World) Update(opts ...Option) {
 	}
 }
 
-func (w *World) Intersect(r geom.Ray, rayInterval geom.Interval) (Surface, bool) {
+func (w *World) Intersect(r geom.Ray, rayIv geom.Interval) (shape.Hit, mat.Material, bool) {
 	isHitting := false
-	var closestHit Hit
-	var closestMat Material
+	var closestHit shape.Hit
+	var closestMat mat.Material
 
 	for _, obj := range w.objects {
-		if hit, ok := obj.Shape.Hit(r, rayInterval); ok {
+		if hit, ok := obj.Shape.Hit(r, rayIv); ok {
 			isHitting = true
 			closestHit = hit
 			closestMat = obj.Material
-			rayInterval.Mx = hit.T
+			rayIv.Mx = hit.T
 		}
 	}
 
 	if !isHitting {
-		return Surface{}, false
+		return shape.Hit{}, nil, false
 	}
 
-	return Surface{
-		Hit: closestHit,
-		mat: closestMat,
-	}, true
+	return closestHit, closestMat, true
 }
 
 func (w *World) Background(r geom.Ray) rgb.Color {

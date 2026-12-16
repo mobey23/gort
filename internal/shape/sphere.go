@@ -4,7 +4,6 @@ import (
 	"math"
 
 	"github.com/twenty-III/gort/internal/geom"
-	"github.com/twenty-III/gort/internal/world"
 )
 
 type Sphere struct {
@@ -19,7 +18,7 @@ func NewSphere(center geom.Point3, radius float64) Sphere {
 	}
 }
 
-func (s Sphere) Hit(r geom.Ray, rayInterval geom.Interval) (world.Hit, bool) {
+func (s Sphere) Hit(r geom.Ray, rayInterval geom.Interval) (Hit, bool) {
 	oc := s.Center.Sub(r.O)
 
 	a := r.Dir.LenSq()
@@ -28,7 +27,7 @@ func (s Sphere) Hit(r geom.Ray, rayInterval geom.Interval) (world.Hit, bool) {
 
 	disc := h*h - a*c
 	if disc < 0 {
-		return world.Hit{}, false
+		return Hit{}, false
 	}
 
 	sqrtD := math.Sqrt(disc)
@@ -36,28 +35,17 @@ func (s Sphere) Hit(r geom.Ray, rayInterval geom.Interval) (world.Hit, bool) {
 	root2 := (h + sqrtD) / a
 
 	if rayInterval.Surrounds(root1) {
-		return s.hitResults(root1, r), true
+		return s.hitResults(r, root1), true
 	}
 
 	if rayInterval.Surrounds(root2) {
-		return s.hitResults(root2, r), true
+		return s.hitResults(r, root2), true
 	}
 
-	return world.Hit{}, false
+	return Hit{}, false
 }
 
-func (s Sphere) hitResults(t float64, r geom.Ray) world.Hit {
-	pt := r.At(t)
-	normal := pt.Sub(s.Center).Scale(1 / s.Radius)
-	frontFace := r.Dir.Dot(normal) < 0
-	if !frontFace {
-		normal = normal.Neg()
-	}
-
-	return world.Hit{
-		T:         t,
-		Point:     pt,
-		Normal:    normal,
-		FrontFace: frontFace,
-	}
+func (s Sphere) hitResults(r geom.Ray, t float64) Hit {
+	normal := r.At(t).Sub(s.Center).Scale(1 / s.Radius)
+	return NewHit(r, t, normal)
 }

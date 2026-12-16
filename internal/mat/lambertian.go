@@ -3,7 +3,7 @@ package mat
 import (
 	"github.com/twenty-III/gort/internal/geom"
 	"github.com/twenty-III/gort/internal/rgb"
-	"github.com/twenty-III/gort/internal/world"
+	"github.com/twenty-III/gort/internal/shape"
 )
 
 type Lambertian struct {
@@ -14,15 +14,15 @@ func NewLambertian(attenuation rgb.Color) Lambertian {
 	return Lambertian{attenuation}
 }
 
-func (l Lambertian) Scatter(rayIn geom.Ray, hit world.Hit) (world.ScatterRecord, bool) {
+func (l Lambertian) Scatter(rayIn geom.Ray, hit shape.Hit) (Scatter, bool) {
 	randomUnitVec := geom.RandomUnitVec3()
 	newDir := hit.Normal.Add(randomUnitVec)
 	if newDir.IsNearZero() {
 		newDir = hit.Normal
 	}
 
-	return world.ScatterRecord{
-		ScatteredRay: geom.Ry(hit.Point, newDir),
-		Attenuation:  l.Attenuation,
+	return Scatter{
+		Ray:         geom.Ry(hit.Point, newDir),
+		Attenuation: l.Attenuation,
 	}, true
 }

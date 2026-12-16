@@ -83,7 +83,7 @@ func RandomUnitVec3() Vec3 {
 		v := RandomVec3Range(-1, 1)
 		lenSq := v.LenSq()
 		if 1e-160 < lenSq && lenSq <= 1 {
-			return v.Scale(1 / math.Sqrt(lenSq))
+			return v.Unit()
 		}
 	}
 }

@@ -2,6 +2,8 @@ package rgb
 
 import (
 	"math"
+
+	"github.com/twenty-III/gort/internal/geom"
 )
 
 type Color struct {
@@ -10,6 +12,14 @@ type Color struct {
 
 func RGB(r, g, b float64) Color {
 	return Color{R: r, G: g, B: b}
+}
+
+func Random() Color {
+	return RGB(geom.RandFloat64(), geom.RandFloat64(), geom.RandFloat64())
+}
+
+func RandomRange(a, b float64) Color {
+	return RGB(geom.RandFloat64Range(a, b), geom.RandFloat64Range(a, b), geom.RandFloat64Range(a, b))
 }
 
 func (c Color) Add(o Color) Color {

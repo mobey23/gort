@@ -1,6 +1,8 @@
 package camera
 
-import "github.com/twenty-III/gort/internal/geom"
+import (
+	"github.com/twenty-III/gort/internal/geom"
+)
 
 type Option func(*Camera)
 
@@ -21,3 +23,9 @@ func WithVFov(vfov float64) Option {
 		c.vFov = vfov
 	}
 }
+
+// func WithFocusDist(dist float64) Option {
+// 	return func(c *Camera) {
+// 		c.focusDist = dist
+// 	}
+// }

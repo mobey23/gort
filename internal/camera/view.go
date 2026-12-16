@@ -5,13 +5,14 @@ import (
 )
 
 type View struct {
-	origin  geom.Point3
 	pixel00 geom.Point3
 	pixelDx geom.Vec3
 	pixelDy geom.Vec3
+	origin  func() geom.Point3
 }
 
 func (v *View) Ray(ox, oy float64) geom.Ray {
 	loc := v.pixel00.Move(v.pixelDx.Scale(ox).Add(v.pixelDy.Scale(oy)))
-	return geom.Ry(v.origin, loc.Sub(v.origin))
+	og := v.origin()
+	return geom.Ry(og, loc.Sub(og))
 }

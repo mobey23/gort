@@ -55,8 +55,14 @@ func (c *Camera) View(width, height int) View {
 		pixelDx.Add(pixelDy).Scale(0.5),
 	)
 
+	origin := func() geom.Point3 {
+		return c.lookFrom.
+			Move(xn.Scale(geom.RandFloat64Range(-0.2, 0.2))).
+			Move(yn.Scale(geom.RandFloat64Range(-0.2, 0.2)))
+	}
+
 	return View{
-		origin:  c.lookFrom,
+		origin:  origin,
 		pixel00: pixel00,
 		pixelDx: pixelDx,
 		pixelDy: pixelDy,

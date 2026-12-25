@@ -8,6 +8,7 @@ import (
 	"sync/atomic"
 
 	"github.com/twenty-III/gort/internal/camera"
+	"github.com/twenty-III/gort/internal/film"
 	"github.com/twenty-III/gort/internal/geom"
 	"github.com/twenty-III/gort/internal/rgb"
 	"github.com/twenty-III/gort/internal/world"
@@ -41,8 +42,8 @@ func (r *Render) Update(opts ...Option) {
 	}
 }
 
-func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
-	img := NewImage(r.width, r.height)
+func (r *Render) Render(w *world.World, c *camera.Camera) *film.Film {
+	f := film.New(r.width, r.height)
 	vp := c.View(r.width, r.height)
 
 	var nextRow atomic.Int64
@@ -57,14 +58,14 @@ func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
 				}
 
 				for x := range r.width {
-					img.Set(x, y, samplePixel(x, y, r.sampleGrid, &vp, w, r.maxDepth))
+					f.Set(x, y, samplePixel(x, y, r.sampleGrid, &vp, w, r.maxDepth))
 				}
 			}
 		})
 	}
 	wg.Wait()
 
-	return img
+	return f
 }
 
 func rayColor(r geom.Ray, w *world.World, mDepth int) rgb.Color {

@@ -4,13 +4,14 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/twenty-III/gort/internal/film"
 	"github.com/twenty-III/gort/internal/render"
 	"github.com/twenty-III/gort/internal/scene"
 )
 
 const (
 	imageWidth  = 800
-	imageHeight = 500
+	imageHeight = 450
 	imagePath   = "out/image.png"
 )
 
@@ -18,13 +19,13 @@ func main() {
 	scn, err := scene.Build("bubbly")
 	handle(err, "error in building scene")
 
-	img := render.New(
+	f := render.New(
 		render.WithSize(imageWidth, imageHeight),
 		render.WithSampleGrid(10),
 		render.WithMaxDepth(10),
 	).Render(scn.World, scn.Camera)
 
-	handle(img.Save(imagePath), "error in saving image")
+	handle(film.SavePNG(imagePath, f.Develop(film.Reinhard)), "error in saving image")
 }
 
 func handle(err error, msg string) {

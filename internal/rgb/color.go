@@ -1,8 +1,6 @@
 package rgb
 
 import (
-	"math"
-
 	"github.com/twenty-III/gort/internal/geom"
 )
 
@@ -39,22 +37,5 @@ func (c Color) Lerp(to Color, t float64) Color {
 }
 
 func (c Color) Clamp01() Color {
-	return RGB(clamp01(c.R), clamp01(c.G), clamp01(c.B))
-}
-
-func (c Color) ToneMap() Color {
-	return RGB(reinhard(c.R), reinhard(c.G), reinhard(c.B))
-}
-
-func (c Color) Gamma() Color {
-	return RGB(math.Sqrt(max(0, c.R)), math.Sqrt(max(0, c.G)), math.Sqrt(max(0, c.B)))
-}
-
-func clamp01(v float64) float64 {
-	return max(0, min(1, v))
-}
-
-func reinhard(v float64) float64 {
-	v = max(0, v)
-	return v / (1 + v)
+	return RGB(geom.Clamp01(c.R), geom.Clamp01(c.G), geom.Clamp01(c.B))
 }

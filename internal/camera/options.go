@@ -24,8 +24,8 @@ func WithVFov(vfov float64) Option {
 	}
 }
 
-// func WithFocusDist(dist float64) Option {
-// 	return func(c *Camera) {
-// 		c.focusDist = dist
-// 	}
-// }
+func WithApperture(app float64) Option {
+	return func(c *Camera) {
+		c.apperture = app
+	}
+}

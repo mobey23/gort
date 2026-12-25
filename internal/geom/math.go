@@ -5,8 +5,6 @@ import (
 	"math/rand/v2"
 )
 
-const Eps = 1e-8
-
 func DegToRad(degree float64) float64 {
 	return degree * math.Pi / 180
 }
@@ -20,7 +18,7 @@ func IsNearZeroEps(val, eps float64) bool {
 }
 
 func IsNearZero(val float64) bool {
-	return IsNearZeroEps(val, Eps)
+	return IsNearZeroEps(val, 1e-8)
 }
 
 func RandFloat64() float64 {

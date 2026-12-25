@@ -7,18 +7,20 @@ import (
 )
 
 type Camera struct {
-	lookFrom geom.Point3
-	lookAt   geom.Point3
-	vUp      geom.Vec3
-	vFov     float64
+	lookFrom  geom.Point3
+	lookAt    geom.Point3
+	vUp       geom.Vec3
+	vFov      float64
+	apperture float64
 }
 
 func New(lookFrom, lookAt geom.Point3, opts ...Option) *Camera {
 	c := &Camera{
-		lookFrom: lookFrom,
-		lookAt:   lookAt,
-		vUp:      geom.V3(0, 1, 0),
-		vFov:     90,
+		lookFrom:  lookFrom,
+		lookAt:    lookAt,
+		vUp:       geom.V3(0, 1, 0),
+		vFov:      90,
+		apperture: 0.1,
 	}
 
 	c.Update(opts...)
@@ -57,8 +59,8 @@ func (c *Camera) View(width, height int) View {
 
 	origin := func() geom.Point3 {
 		return c.lookFrom.
-			Move(xn.Scale(geom.RandFloat64Range(-0.2, 0.2))).
-			Move(yn.Scale(geom.RandFloat64Range(-0.2, 0.2)))
+			Move(xn.Scale(geom.RandFloat64Range(-c.apperture, c.apperture))).
+			Move(yn.Scale(geom.RandFloat64Range(-c.apperture, c.apperture)))
 	}
 
 	return View{

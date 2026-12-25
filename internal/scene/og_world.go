@@ -49,6 +49,7 @@ func ogWorld() Scene {
 			geom.P3(10, 3, 4),
 			geom.P3(0, 1, 0),
 			camera.WithVFov(25),
+			camera.WithDefocusAngle(2.5),
 		),
 	}
 }

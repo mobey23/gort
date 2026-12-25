@@ -70,7 +70,7 @@ func (r *Render) Render(w *world.World, c *camera.Camera) *film.Film {
 
 func rayColor(r geom.Ray, w *world.World, mDepth int) rgb.Color {
 	att := rgb.White
-	hitRange := geom.Iv(0.000001, math.Inf(1))
+	hitRange := geom.Iv(1e-6, math.Inf(1))
 
 	for range mDepth {
 		hit, m, ok := w.Intersect(r, hitRange)

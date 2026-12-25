@@ -1,8 +1,6 @@
 package geom
 
-import (
-	"math"
-)
+import "math"
 
 type Vec3 struct {
 	X, Y, Z float64
@@ -84,6 +82,15 @@ func RandomUnitVec3() Vec3 {
 		lenSq := v.LenSq()
 		if 1e-160 < lenSq && lenSq <= 1 {
 			return v.Unit()
+		}
+	}
+}
+
+func RandomInUnitDisk() Vec3 {
+	for {
+		v := V3(RandFloat64Range(-1, 1), RandFloat64Range(-1, 1), 0)
+		if v.LenSq() < 1 {
+			return v
 		}
 	}
 }

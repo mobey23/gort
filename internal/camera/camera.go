@@ -7,20 +7,20 @@ import (
 )
 
 type Camera struct {
-	lookFrom  geom.Point3
-	lookAt    geom.Point3
-	vUp       geom.Vec3
-	vFov      float64
-	apperture float64
+	lookFrom     geom.Point3
+	lookAt       geom.Point3
+	vUp          geom.Vec3
+	vFov         float64
+	defocusAngle float64
 }
 
 func New(lookFrom, lookAt geom.Point3, opts ...Option) *Camera {
 	c := &Camera{
-		lookFrom:  lookFrom,
-		lookAt:    lookAt,
-		vUp:       geom.V3(0, 1, 0),
-		vFov:      90,
-		apperture: 0.1,
+		lookFrom:     lookFrom,
+		lookAt:       lookAt,
+		vUp:          geom.V3(0, 1, 0),
+		vFov:         90,
+		defocusAngle: 0,
 	}
 
 	c.Update(opts...)
@@ -36,6 +36,7 @@ func (c *Camera) Update(opts ...Option) {
 
 func (c *Camera) View(width, height int) View {
 	focus := c.lookFrom.Sub(c.lookAt).Len()
+	radius := focus * math.Tan(geom.DegToRad(c.defocusAngle/2))
 
 	zn := c.lookFrom.Sub(c.lookAt).Unit()
 	xn := c.vUp.Cross(zn).Unit()
@@ -58,9 +59,11 @@ func (c *Camera) View(width, height int) View {
 	)
 
 	origin := func() geom.Point3 {
+		u := geom.RandomInUnitDisk()
+
 		return c.lookFrom.
-			Move(xn.Scale(geom.RandFloat64Range(-c.apperture, c.apperture))).
-			Move(yn.Scale(geom.RandFloat64Range(-c.apperture, c.apperture)))
+			Move(xn.Scale(radius * u.X)).
+			Move(yn.Scale(radius * u.Y))
 	}
 
 	return View{

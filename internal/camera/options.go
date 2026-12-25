@@ -24,8 +24,8 @@ func WithVFov(vfov float64) Option {
 	}
 }
 
-func WithApperture(app float64) Option {
+func WithDefocusAngle(deg float64) Option {
 	return func(c *Camera) {
-		c.apperture = app
+		c.defocusAngle = deg
 	}
 }

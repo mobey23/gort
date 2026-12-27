@@ -25,8 +25,14 @@ func (d Dielectric) Scatter(rayIn geom.Ray, hit shape.Hit) (Scatter, bool) {
 		eta = 1 / d.RefractiveIdx
 	}
 
+	unitDir := rayIn.Dir.Unit()
+	dir, ok := refract(unitDir, hit.Normal, eta)
+	if !ok || reflectance(cosIncident(unitDir, hit.Normal), eta) > geom.RandFloat64() {
+		dir = reflect(rayIn.Dir, hit.Normal)
+	}
+
 	return Scatter{
-		Ray:         rayIn.Refract(hit.Point, hit.Normal, eta),
+		Ray:         geom.Ry(hit.Point, dir),
 		Attenuation: rgb.White,
 	}, true
 }

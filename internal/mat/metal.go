@@ -16,8 +16,8 @@ func NewMetal(fuzz float64, albedo rgb.Color) Metal {
 }
 
 func (m Metal) Scatter(rayIn geom.Ray, hit shape.Hit) (Scatter, bool) {
-	reflected := rayIn.Reflect(hit.Point, hit.Normal)
-	scattered := geom.Ry(hit.Point, reflected.Dir.Unit().Add(geom.RandomUnitVec3().Scale(m.Fuzz)))
+	reflected := reflect(rayIn.Dir, hit.Normal).Unit()
+	scattered := geom.Ry(hit.Point, reflected.Add(geom.RandomUnitVec3().Scale(m.Fuzz)))
 
 	return Scatter{
 		Ray:         scattered,

@@ -12,8 +12,8 @@ import (
 )
 
 const (
-	imageWidth  = 800
-	imageHeight = 450
+	imageWidth  = 1920
+	imageHeight = 1080
 	imagePath   = "out/image.png"
 )
 
@@ -24,8 +24,8 @@ func main() {
 	sp := sm.NewStrat(10)
 	in := ig.NewPathTracer(10)
 
-	f := render.New(
-		imageWidth, imageHeight,
+	f := render.New(imageWidth, imageHeight,
+		render.WithTileSize(64),
 		render.WithSampler(sp),
 		render.WithIntegrator(in),
 	).Render(scn.World, scn.Camera)

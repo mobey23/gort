@@ -7,6 +7,12 @@ import (
 
 type Option func(*Render)
 
+func WithTileSize(s int) Option {
+	return func(r *Render) {
+		r.tileSize = s
+	}
+}
+
 func WithWorkers(w int) Option {
 	return func(r *Render) {
 		r.workers = w

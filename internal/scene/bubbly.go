@@ -14,7 +14,7 @@ func bubbly() Scene {
 	var objs = []world.Object{
 		world.Obj(shape.NewSphere(geom.P3(0, 0.5, -1), 0.5), mat.NewDielectric(1.5)),
 		world.Obj(shape.NewSphere(geom.P3(0, 0.5, -1), 0.4), mat.NewDielectric(1/1.5)),
-		world.Obj(shape.NewSphere(geom.P3(0, 0.5, -1), 0.3), mat.NewLambertian(rgb.Gold)),
+		world.Obj(shape.NewSphere(geom.P3(0, 0.5, -1), 0.3), mat.NewMetal(0.1, rgb.Gold)),
 
 		world.Obj(shape.NewSphere(geom.P3(0.7, 0.2, -0.8), 0.2), mat.NewLambertian(rgb.Lime)),
 		world.Obj(shape.NewSphere(geom.P3(-0.7, 0.2, -0.8), 0.2), mat.NewLambertian(rgb.Coral)),

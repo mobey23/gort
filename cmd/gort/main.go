@@ -5,8 +5,10 @@ import (
 	"os"
 
 	"github.com/twenty-III/gort/internal/film"
+	"github.com/twenty-III/gort/internal/ig"
 	"github.com/twenty-III/gort/internal/render"
 	"github.com/twenty-III/gort/internal/scene"
+	"github.com/twenty-III/gort/internal/sm"
 )
 
 const (
@@ -19,13 +21,17 @@ func main() {
 	scn, err := scene.Build("bubbly")
 	handle(err, "error in building scene")
 
+	sp := sm.NewStrat(10)
+	in := ig.NewPathTracer(10)
+
 	f := render.New(
-		render.WithSize(imageWidth, imageHeight),
-		render.WithSampleGrid(10),
-		render.WithMaxDepth(10),
+		imageWidth, imageHeight,
+		render.WithSampler(sp),
+		render.WithIntegrator(in),
 	).Render(scn.World, scn.Camera)
 
-	handle(film.SavePNG(imagePath, f.Develop(film.Reinhard)), "error in saving image")
+	img := f.Develop(film.Reinhard)
+	handle(film.SavePNG(imagePath, img), "error in saving image")
 }
 
 func handle(err error, msg string) {

@@ -34,7 +34,7 @@ func (c *Camera) Update(opts ...Option) {
 	}
 }
 
-func (c *Camera) View(width, height int) View {
+func (c *Camera) View(width, height int) *View {
 	focus := c.lookFrom.Sub(c.lookAt).Len()
 	radius := focus * math.Tan(geom.DegToRad(c.defocusAngle/2))
 
@@ -66,7 +66,7 @@ func (c *Camera) View(width, height int) View {
 			Move(yn.Scale(radius * u.Y))
 	}
 
-	return View{
+	return &View{
 		origin:  origin,
 		pixel00: pixel00,
 		pixelDx: pixelDx,

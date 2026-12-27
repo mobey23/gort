@@ -1,28 +1,26 @@
 package render
 
+import (
+	"github.com/twenty-III/gort/internal/ig"
+	"github.com/twenty-III/gort/internal/sm"
+)
+
 type Option func(*Render)
-
-func WithSize(width, height int) Option {
-	return func(r *Render) {
-		r.width = width
-		r.height = height
-	}
-}
-
-func WithSampleGrid(n int) Option {
-	return func(r *Render) {
-		r.sampleGrid = n
-	}
-}
-
-func WithMaxDepth(d int) Option {
-	return func(r *Render) {
-		r.maxDepth = d
-	}
-}
 
 func WithWorkers(w int) Option {
 	return func(r *Render) {
 		r.workers = w
+	}
+}
+
+func WithSampler(sp sm.Sampler) Option {
+	return func(r *Render) {
+		r.sp = sp
+	}
+}
+
+func WithIntegrator(in ig.Integrator) Option {
+	return func(r *Render) {
+		r.in = in
 	}
 }

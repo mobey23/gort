@@ -3,8 +3,8 @@ package geom
 import "math"
 
 var (
-	FwdIv   = Iv(0, math.Inf(1))
-	EmptyIv = Iv(math.Inf(1), math.Inf(-1))
+	FwdIv   = Interval{0, math.Inf(1)}
+	EmptyIv = Interval{math.Inf(1), math.Inf(-1)}
 )
 
 type Interval struct {
@@ -12,6 +12,10 @@ type Interval struct {
 }
 
 func Iv(mn, mx float64) Interval {
+	if mn > mx {
+		return EmptyIv
+	}
+
 	return Interval{mn, mx}
 }
 
@@ -25,4 +29,8 @@ func (i Interval) Surrounds(x float64) bool {
 
 func (i Interval) Size() float64 {
 	return max(0, i.Mx-i.Mn)
+}
+
+func (i Interval) Intersect(i2 Interval) Interval {
+	return Iv(max(i.Mn, i2.Mn), min(i.Mx, i2.Mx))
 }

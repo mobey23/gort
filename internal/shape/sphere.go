@@ -18,7 +18,7 @@ func NewSphere(center geom.Point3, radius float64) Sphere {
 	}
 }
 
-func (s Sphere) Hit(r geom.Ray, rayInterval geom.Interval) (Hit, bool) {
+func (s Sphere) Hit(r geom.Ray, rayIv geom.Interval) (Hit, bool) {
 	oc := s.Center.Sub(r.O)
 
 	a := r.Dir.LenSq()
@@ -34,11 +34,11 @@ func (s Sphere) Hit(r geom.Ray, rayInterval geom.Interval) (Hit, bool) {
 	root1 := (h - sqrtD) / a
 	root2 := (h + sqrtD) / a
 
-	if rayInterval.Surrounds(root1) {
+	if rayIv.Surrounds(root1) {
 		return s.hitResults(r, root1), true
 	}
 
-	if rayInterval.Surrounds(root2) {
+	if rayIv.Surrounds(root2) {
 		return s.hitResults(r, root2), true
 	}
 

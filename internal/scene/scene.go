@@ -16,6 +16,8 @@ var registry = map[string]func() Scene{
 	"og-world": ogWorld,
 	"bubbly":   bubbly,
 	"sunset":   sunset,
+	"snow":     snow,
+	"pastel":   pastel,
 }
 
 func Build(name string) (Scene, error) {

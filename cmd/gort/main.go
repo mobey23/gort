@@ -12,17 +12,17 @@ import (
 )
 
 const (
-	imageWidth  = 1920
-	imageHeight = 1080
+	imageWidth  = 800
+	imageHeight = 450
 	imagePath   = "out/image.png"
 )
 
 func main() {
-	scn, err := scene.Build("sunset")
+	scn, err := scene.Build("snow")
 	handle(err, "error in building scene")
 
-	sp := sm.NewStrat(40)
-	in := ig.NewPathTracer(100)
+	sp := sm.NewStrat(5)
+	in := ig.NewPathTracer(10)
 
 	f := render.New(imageWidth, imageHeight,
 		render.WithSampler(sp),

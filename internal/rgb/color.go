@@ -39,3 +39,13 @@ func (c Color) Lerp(to Color, t float64) Color {
 func (c Color) Clamp01() Color {
 	return RGB(geom.Clamp01(c.R), geom.Clamp01(c.G), geom.Clamp01(c.B))
 }
+
+func (c Color) IsNearZeroEps(eps float64) bool {
+	return geom.IsNearZeroEps(c.R, eps) &&
+		geom.IsNearZeroEps(c.G, eps) &&
+		geom.IsNearZeroEps(c.B, eps)
+}
+
+func (c Color) IsNearZero() bool {
+	return c.IsNearZeroEps(geom.Eps)
+}

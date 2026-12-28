@@ -30,7 +30,6 @@ func (f *Film) At(x, y int) rgb.Color {
 	return f.pixels[y*f.width+x]
 }
 
-// Develop makes a displayable image. It does not change the film.
 func (f *Film) Develop(tone ToneMapper) *image.NRGBA {
 	img := image.NewNRGBA(image.Rect(0, 0, f.width, f.height))
 	for y := range f.height {
@@ -42,7 +41,6 @@ func (f *Film) Develop(tone ToneMapper) *image.NRGBA {
 	return img
 }
 
-// gamma encodes linear light for display (gamma 2.0). c must not be negative.
 func gamma(c rgb.Color) rgb.Color {
 	return rgb.RGB(math.Sqrt(c.R), math.Sqrt(c.G), math.Sqrt(c.B))
 }

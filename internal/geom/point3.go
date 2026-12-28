@@ -15,3 +15,13 @@ func (p Point3) Move(offset Vec3) Point3 {
 func (p Point3) Sub(q Point3) Vec3 {
 	return V3(p.X-q.X, p.Y-q.Y, p.Z-q.Z)
 }
+
+func (p Point3) IsNearZeroEps(eps float64) bool {
+	return IsNearZeroEps(p.X, eps) &&
+		IsNearZeroEps(p.Y, eps) &&
+		IsNearZeroEps(p.Z, eps)
+}
+
+func (p Point3) IsNearZero() bool {
+	return p.IsNearZeroEps(Eps)
+}

@@ -57,7 +57,7 @@ func (v Vec3) IsNearZeroEps(eps float64) bool {
 }
 
 func (v Vec3) IsNearZero() bool {
-	return v.IsNearZeroEps(1e-8)
+	return v.IsNearZeroEps(Eps)
 }
 
 func RandomVec3() Vec3 {

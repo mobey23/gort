@@ -30,6 +30,9 @@ func (p PathTracer) Li(r geom.Ray, w *world.World) rgb.Color {
 
 		r = sr.Ray
 		att = att.Mul(sr.Attenuation)
+		if att.IsNearZero() {
+			return rgb.Black
+		}
 	}
 
 	return rgb.Black

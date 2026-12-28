@@ -2,6 +2,7 @@
 
 * A simple, zero dependency, raytracer written purely in Go.
 * I made this project to get some ground in how ray tracing actually works, without fighting the programming language, and once i am donw with that, i'll be switching to Cpp for further learnings.
+* Some of the scenes (mostly later ones after the final world) and some repetetive code, like vec math and image saving are written with help of AI
 
 ## Usage
 

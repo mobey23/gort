@@ -18,14 +18,13 @@ const (
 )
 
 func main() {
-	scn, err := scene.Build("bubbly")
+	scn, err := scene.Build("sunset")
 	handle(err, "error in building scene")
 
-	sp := sm.NewStrat(10)
-	in := ig.NewPathTracer(10)
+	sp := sm.NewStrat(40)
+	in := ig.NewPathTracer(100)
 
 	f := render.New(imageWidth, imageHeight,
-		render.WithTileSize(64),
 		render.WithSampler(sp),
 		render.WithIntegrator(in),
 	).Render(scn.World, scn.Camera)

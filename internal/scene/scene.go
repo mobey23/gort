@@ -15,6 +15,7 @@ type Scene struct {
 var registry = map[string]func() Scene{
 	"og-world": ogWorld,
 	"bubbly":   bubbly,
+	"sunset":   sunset,
 }
 
 func Build(name string) (Scene, error) {
